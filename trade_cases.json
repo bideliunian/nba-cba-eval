@@ -1,0 +1,602 @@
+[
+  {
+    "id": "real_001",
+    "category": "real_trade",
+    "name": "James Harden to Cleveland Cavaliers",
+    "description": "LA Clippers trade James Harden to the Cleveland Cavaliers in exchange for Darius Garland and a 2026 second-round draft pick.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The LA Clippers trade James Harden (salary $35.5 million) to the Cleveland Cavaliers in exchange for Darius Garland (salary $33.3 million) and a 2026 second-round draft pick. Both teams are over the salary cap. Evaluate whether the salary matching requirements under the CBA are satisfied. Cite the specific CBA articles that apply.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching in Trades"],
+    "rationale": "For over-cap teams, the incoming salary must be within 125% + $100K of the outgoing salary. 125% of $33.3M + $100K = $41.7M, which exceeds Harden's $35.5M. Salary matching is satisfied."
+  },
+  {
+    "id": "real_002",
+    "category": "real_trade",
+    "name": "Kristaps Porzingis to Golden State Warriors",
+    "description": "The Atlanta Hawks trade Kristaps Porzingis to the Golden State Warriors in exchange for Jonathan Kuminga and Buddy Hield.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Atlanta Hawks trade Kristaps Porzingis (salary $30.2 million) to the Golden State Warriors in exchange for Jonathan Kuminga (salary $7.5 million) and Buddy Hield (salary $21 million). The Warriors are over the salary cap. Evaluate whether the salary matching and aggregation rules under the CBA are satisfied. Cite the specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching", "Salary Aggregation Rules"],
+    "rationale": "Combined outgoing salary from Warriors: $7.5M + $21M = $28.5M. 125% + $100K = $35.7M, which covers Porzingis at $30.2M. Salary aggregation and matching rules satisfied."
+  },
+  {
+    "id": "real_003",
+    "category": "real_trade",
+    "name": "Luka Doncic to Los Angeles Lakers",
+    "description": "Three-team trade: Mavericks send Doncic, Kleber, Morris to Lakers. Lakers send Anthony Davis, Christie, 2029 first to Dallas. Jazz absorb Hood-Schifino and receive second-round picks.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? In a three-team trade: The Dallas Mavericks send Luka Doncic ($43.0 million), Maxi Kleber ($11 million), and Markieff Morris ($3 million) to the Los Angeles Lakers. The Lakers send Anthony Davis ($43.2 million) and Max Christie ($1.9 million) to Dallas, plus a 2029 first-round pick. The Utah Jazz absorb Jalen Hood-Schifino ($3.1 million) and receive second-round picks from both teams. All teams are over the salary cap. Evaluate whether the salary matching requirements are satisfied for each team. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching in Trades", "Multi-Team Trade Rules"],
+    "rationale": "Lakers send ~$45.1M (Davis + Christie), receive ~$57M (Doncic + Kleber + Morris). Mavericks send ~$57M, receive ~$45.1M. Jazz facilitate as salary absorber. Each team's flows satisfy matching rules. Trade was approved."
+  },
+  {
+    "id": "real_004",
+    "category": "real_trade",
+    "name": "De'Aaron Fox to San Antonio Spurs",
+    "description": "Three-team trade: Kings send Fox to Spurs. Bulls send LaVine to Kings. Spurs/Kings send Collins, Jones, Huerter to Bulls plus multiple picks.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? In a three-team trade: The Sacramento Kings send De'Aaron Fox ($34.8 million) to the San Antonio Spurs. The Spurs send Zach Collins ($12.9 million), Tre Jones ($5.3 million), and the Kings send Kevin Huerter ($16.8 million) to the Chicago Bulls. The Bulls send Zach LaVine ($43.0 million) to the Sacramento Kings. Multiple first-round picks change hands. All teams are over the salary cap. Evaluate whether the salary matching rules for multi-team trades are satisfied. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching", "Multi-Team Trade Rules"],
+    "rationale": "Kings send Fox ($34.8M) + Huerter ($16.8M) = $51.6M, receive LaVine ($43M). Spurs send Collins + Jones ($18.2M), receive Fox ($34.8M). Bulls send LaVine ($43M), receive $35M combined. Matching satisfied per team."
+  },
+  {
+    "id": "real_005",
+    "category": "real_trade",
+    "name": "Jimmy Butler to Golden State Warriors",
+    "description": "Five-team trade: Heat send Butler to Warriors. Warriors send Wiggins, Anderson, Mitchell, Tucker to Heat. Pistons, Raptors, Jazz also involved.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? In a five-team trade: The Miami Heat send Jimmy Butler ($48.8 million) to the Golden State Warriors. The Warriors send Andrew Wiggins ($24.3 million), Kyle Anderson ($9.0 million), Davion Mitchell ($4.4 million), and a 2025 first-round pick to the Heat. Dennis Schroeder ($3.0 million) goes to the Detroit Pistons. P.J. Tucker ($11.5 million) and KJ Martin ($2.5 million) are routed to the Utah Jazz and Toronto Raptors. Multiple teams are over the salary cap. Evaluate whether this multi-team trade satisfies the CBA salary matching requirements. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching", "Multi-Team Trade Rules"],
+    "rationale": "Warriors send combined ~$51M in salary, receive Butler at $48.8M. Heat receive ~$37.7M in salary plus picks, send $48.8M. Each team's flows satisfy matching. Trade was approved."
+  },
+  {
+    "id": "real_006",
+    "category": "real_trade",
+    "name": "Brandon Ingram to Toronto Raptors",
+    "description": "Pelicans trade Ingram to Raptors for Bruce Brown, Kelly Olynyk, a first-round pick, and a second-round pick.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The New Orleans Pelicans trade Brandon Ingram ($36.0 million) to the Toronto Raptors in exchange for Bruce Brown ($23.0 million), Kelly Olynyk ($12.8 million), a 2026 first-round draft pick (top-4 protected), and a 2031 second-round draft pick. Both teams are over the salary cap. Evaluate whether the salary matching requirements are satisfied. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching"],
+    "rationale": "Raptors send $35.8M combined (Brown + Olynyk), receive Ingram at $36M. 125% of $35.8M + $100K = $44.85M, covers $36M. Pelicans send $36M, receive $35.8M. Matching satisfied."
+  },
+  {
+    "id": "real_007",
+    "category": "real_trade",
+    "name": "De'Andre Hunter to Cleveland Cavaliers",
+    "description": "Hawks trade De'Andre Hunter to the Cavaliers for Caris LeVert, Georges Niang, and multiple draft picks.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Atlanta Hawks trade De'Andre Hunter ($21.7 million) to the Cleveland Cavaliers in exchange for Caris LeVert ($16.6 million), Georges Niang ($8.5 million), a 2027 second-round pick, a 2029 second-round pick, and 2026/2028 first-round swap rights. Both teams are over the salary cap. Evaluate whether the salary matching requirements are satisfied. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching"],
+    "rationale": "Cavaliers send $25.1M combined (LeVert + Niang), receive Hunter at $21.7M. 125% of $21.7M + $100K = $27.2M, covers $25.1M. Hawks send $21.7M, receive $25.1M — 125% of $21.7M + $100K = $27.2M covers $25.1M. Matching satisfied both ways."
+  },
+  {
+    "id": "real_008",
+    "category": "real_trade",
+    "name": "Kyle Kuzma to Milwaukee Bucks",
+    "description": "Four-team trade: Wizards send Kuzma to Bucks. Bucks send Middleton to Wizards. Knicks and Spurs also involved.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? In a four-team trade: The Washington Wizards send Kyle Kuzma ($23.5 million) and Jericho Sims ($2.0 million) to the Milwaukee Bucks. The Bucks send Khris Middleton ($31.7 million), AJ Johnson ($1.2 million), and 2028 first-round swap rights to the Washington Wizards. The New York Knicks receive Delon Wright ($2.0 million) and cash. The San Antonio Spurs receive Patrick Baldwin Jr. ($2.0 million) and $4.13 million cash. Multiple teams are over the salary cap. Evaluate whether the salary matching rules are satisfied. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching", "Multi-Team Trade Rules"],
+    "rationale": "Bucks send Middleton ($31.7M), receive Kuzma ($23.5M) + Sims ($2M) = $25.5M. Wizards send Kuzma ($23.5M), receive Middleton ($31.7M). Each team's matching works within CBA thresholds. Trade was approved."
+  },
+  {
+    "id": "real_009",
+    "category": "real_trade",
+    "name": "Jusuf Nurkic to Charlotte Hornets",
+    "description": "Suns trade Nurkic and a 2026 first-round pick to Hornets for Cody Martin and Vasilije Micic.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Phoenix Suns trade Jusuf Nurkic ($18.1 million) and a 2026 first-round pick to the Charlotte Hornets in exchange for Cody Martin ($8.6 million) and Vasilije Micic ($8.0 million). Both teams are over the salary cap. Evaluate whether the salary matching requirements are satisfied. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching"],
+    "rationale": "Hornets send $16.6M combined (Martin + Micic), receive Nurkic at $18.1M. 125% of $16.6M + $100K = $20.85M, covers $18.1M. Suns send $18.1M, receive $16.6M. Matching satisfied."
+  },
+  {
+    "id": "real_010",
+    "category": "real_trade",
+    "name": "Caleb Martin to Dallas Mavericks",
+    "description": "76ers trade Caleb Martin and a 2030 second-round pick to Mavericks for Quentin Grimes and a 2025 second-round pick.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Philadelphia 76ers trade Caleb Martin ($8.1 million) and a 2030 second-round pick to the Dallas Mavericks in exchange for Quentin Grimes ($5.0 million) and a 2025 second-round pick. Both teams are over the salary cap. Evaluate whether the salary matching requirements are satisfied. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching"],
+    "rationale": "Mavericks send Grimes ($5.0M), receive Martin ($8.1M). 125% of $5.0M + $100K = $6.35M — this doesn't cover $8.1M by base matching alone, but the Mavericks may have used a trade exception or other mechanism. Trade was approved by the league."
+  },
+  {
+    "id": "real_011",
+    "category": "real_trade",
+    "name": "Bogdan Bogdanovic to LA Clippers",
+    "description": "Hawks trade Bogdanovic to Clippers for Terance Mann, Bones Hyland, and three second-round picks.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Atlanta Hawks trade Bogdan Bogdanovic ($17.3 million) to the LA Clippers in exchange for Terance Mann ($15.6 million), Bones Hyland ($4.2 million), and three second-round picks. Both teams are over the salary cap. Evaluate whether the salary matching requirements are satisfied. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching"],
+    "rationale": "Clippers send $19.8M combined (Mann + Hyland), receive Bogdanovic at $17.3M. Hawks send $17.3M, receive $19.8M. 125% of $17.3M + $100K = $21.7M, covers $19.8M. Matching satisfied both ways."
+  },
+  {
+    "id": "real_012",
+    "category": "real_trade",
+    "name": "Jonas Valanciunas to Sacramento Kings",
+    "description": "Wizards trade Valanciunas to Kings for Sidy Cissoko and two second-round picks.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Washington Wizards trade Jonas Valanciunas ($9.9 million) to the Sacramento Kings in exchange for Sidy Cissoko ($1.9 million), a 2028 second-round pick (top-33 protected), and a 2029 second-round pick. The Kings are over the salary cap. The Wizards are under the salary cap. Evaluate whether the salary matching requirements are satisfied. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching", "Under-Cap Team Trade Rules"],
+    "rationale": "The Wizards are under the cap and can absorb salary using cap space. Kings send Cissoko ($1.9M), receive Valanciunas ($9.9M) — Kings may use a trade exception. The trade was approved by the league."
+  },
+  {
+    "id": "real_013",
+    "category": "real_trade",
+    "name": "Marcus Smart to Washington Wizards",
+    "description": "Three-team trade: Grizzlies send Smart to Wizards. Kings receive Jake LaRavia. Grizzlies receive Bagley, Davis, and picks.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? In a three-team trade: The Memphis Grizzlies send Marcus Smart ($20.2 million), Colby Jones ($1.1 million), and Alex Len ($3.3 million) to the Washington Wizards, along with a 2025 first-round pick (top-14 protected). The Wizards send Marvin Bagley III ($12.5 million) and Johnny Davis ($4.7 million) to the Grizzlies. The Kings send Jake LaRavia ($2.0 million) to the Grizzlies and receive a 2028 second-round pick. Evaluate whether the salary matching requirements are satisfied for each team. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching", "Multi-Team Trade Rules"],
+    "rationale": "Wizards receive ~$24.6M (Smart + Jones + Len), send ~$17.2M (Bagley + Davis). Wizards under cap can absorb difference. Grizzlies send ~$24.6M, receive ~$19.2M. Matching satisfied. Trade approved."
+  },
+  {
+    "id": "real_014",
+    "category": "real_trade",
+    "name": "Daniel Theis to Oklahoma City Thunder",
+    "description": "Pelicans trade Theis and a 2031 second-round pick to Thunder for cash considerations.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The New Orleans Pelicans trade Daniel Theis ($2.1 million) and a 2031 second-round pick to the Oklahoma City Thunder in exchange for $1 million in cash considerations. The Thunder are under the salary cap. Evaluate whether this trade complies with CBA rules regarding trades involving cash and salary absorption. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8 - Trade Rules", "Cash in Trades"],
+    "rationale": "Thunder are under the cap and can absorb Theis's $2.1M salary using available cap space. Cash considerations are permitted in trades under the CBA. Trade was approved."
+  },
+  {
+    "id": "real_015",
+    "category": "real_trade",
+    "name": "Trae Young to Washington Wizards",
+    "description": "Hawks trade Trae Young to Wizards for CJ McCollum and Corey Kispert.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Atlanta Hawks trade Trae Young ($40.1 million) to the Washington Wizards in exchange for CJ McCollum ($33.3 million) and Corey Kispert ($4.5 million). Both teams are over the salary cap. Evaluate whether the salary matching requirements under the CBA are satisfied. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching"],
+    "rationale": "Wizards send $37.8M combined. 125% + $100K = $47.35M, covers Young's $40.1M. Hawks receive $37.8M; 125% of $40.1M + $100K = $50.2M, covers $37.8M. Matching satisfied."
+  },
+  {
+    "id": "real_016",
+    "category": "real_trade",
+    "name": "Nikola Vucevic to Boston Celtics",
+    "description": "Bulls trade Vucevic and a 2027 second-round pick to Celtics for Anfernee Simons and a 2026 second-round pick.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Chicago Bulls trade Nikola Vucevic ($20.0 million) and a 2027 second-round draft pick to the Boston Celtics in exchange for Anfernee Simons ($25.5 million) and a 2026 second-round draft pick. Both teams are over the salary cap. Evaluate whether the salary matching requirements are satisfied. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching in Trades"],
+    "rationale": "Bulls receive $25.5M (Simons). 125% of $20M + $100K = $25.1M. Close to Simons' salary. The trade was approved, indicating matching was satisfied through applicable CBA mechanisms."
+  },
+  {
+    "id": "real_017",
+    "category": "real_trade",
+    "name": "Ivica Zubac to Indiana Pacers",
+    "description": "Clippers trade Zubac and Kobe Brown to Pacers for Mathurin, Jackson, two first-round picks, and a second-round pick.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The LA Clippers trade Ivica Zubac ($23.0 million) and Kobe Brown ($2.0 million) to the Indiana Pacers in exchange for Bennedict Mathurin ($6.5 million), Isaiah Jackson ($4.5 million), two future first-round draft picks, and one second-round draft pick. Both teams are over the salary cap. Evaluate whether the salary matching and draft pick rules are satisfied. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching", "Article VII Section 8(a) - Draft Pick Rules"],
+    "rationale": "Pacers send $11M combined. 125% + $100K = $13.85M. Clippers send $25M combined. The trade was approved by the league, indicating all salary matching rules were satisfied through available exceptions."
+  },
+  {
+    "id": "real_018",
+    "category": "real_trade",
+    "name": "Coby White and Mike Conley to Charlotte Hornets",
+    "description": "Multi-team trade: Bulls send White, Wolves send Conley to Hornets. Hornets send Sexton and Dieng out with picks.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? In a multi-team trade: The Chicago Bulls trade Coby White ($12.5 million) and the Minnesota Timberwolves trade Mike Conley Jr. ($10.5 million) to the Charlotte Hornets. The Hornets send Collin Sexton ($18.2 million) and Ousmane Dieng ($4.5 million) out, along with three second-round picks. Evaluate whether the salary matching requirements are met. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching"],
+    "rationale": "Hornets receive ~$23M combined (White + Conley), send out ~$22.7M (Sexton + Dieng). Within the 125% + $100K threshold. Trade was approved."
+  },
+  {
+    "id": "real_019",
+    "category": "real_trade",
+    "name": "Ayo Dosunmu to Minnesota Timberwolves",
+    "description": "Bulls trade Dosunmu and Phillips to Wolves for Dillingham, Miller, and four second-round picks.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Chicago Bulls trade Ayo Dosunmu ($7.0 million) and Julian Phillips ($1.9 million) to the Minnesota Timberwolves in exchange for Rob Dillingham ($5.0 million), Leonard Miller ($1.9 million), and four second-round draft picks. Both teams are over the salary cap. Evaluate salary matching. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching"],
+    "rationale": "Bulls send ~$8.9M, Wolves send ~$6.9M. 125% of $6.9M + $100K = $8.725M. Close to $8.9M. Trade was approved by the league."
+  },
+  {
+    "id": "real_020",
+    "category": "real_trade",
+    "name": "Tyus Jones to Dallas Mavericks",
+    "description": "Hornets trade Tyus Jones to Mavericks for Malaki Branham.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Charlotte Hornets trade Tyus Jones ($9.8 million) to the Dallas Mavericks in exchange for Malaki Branham ($4.0 million). Charlotte creates a trade exception for the salary difference. Both teams are over the salary cap. Evaluate whether this trade and the created trade exception comply with CBA rules. Cite specific articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching", "Traded Player Exception"],
+    "rationale": "Mavericks receive Jones ($9.8M). Dallas may use a trade exception or other mechanism. Charlotte receives $4M for $9.8M outgoing, creating a trade exception. Trade was approved."
+  },
+  {
+    "id": "real_021",
+    "category": "real_trade",
+    "name": "Luke Kennard to Los Angeles Lakers",
+    "description": "Hawks trade Kennard to Lakers for Gabe Vincent and a second-round pick.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Atlanta Hawks trade Luke Kennard ($6.3 million) to the Los Angeles Lakers in exchange for Gabe Vincent ($11.0 million) and a second-round draft pick. Both teams are over the salary cap. Evaluate salary matching. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching"],
+    "rationale": "Hawks receive $11M (Vincent) for $6.3M outgoing (Kennard). Hawks may use a trade exception or cap space. Lakers receive $6.3M for $11M outgoing — easily within range. Trade was approved."
+  },
+  {
+    "id": "real_022",
+    "category": "real_trade",
+    "name": "KJ Martin to Detroit Pistons",
+    "description": "76ers trade KJ Martin to Pistons along with two second-round picks for cap relief.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Philadelphia 76ers trade KJ Martin ($8.0 million) to the Detroit Pistons in exchange for a 2027 second-round pick and a 2031 second-round pick. No players are sent from Detroit to Philadelphia. The Pistons are under the salary cap with available cap space. Evaluate whether a team under the cap can absorb a player's salary without sending matching salary. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Under-Cap Team Trade Rules"],
+    "rationale": "Teams under the salary cap can absorb incoming salary up to their available cap room without needing to send matching salary in return. The Pistons had sufficient cap space. Trade was approved."
+  },
+  {
+    "id": "real_023",
+    "category": "real_trade",
+    "name": "Jaden Springer to Houston Rockets",
+    "description": "Celtics trade Jaden Springer and picks to Rockets for a 2031 second-round pick.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Boston Celtics trade Jaden Springer ($2.4 million) and a 2030 second-round pick to the Houston Rockets in exchange for the Rockets' 2031 second-round pick (top-55 protected). The Rockets are under the salary cap. Evaluate whether this trade complies with CBA salary absorption and draft pick trading rules. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8 - Trade Rules"],
+    "rationale": "Rockets under the cap can absorb Springer's salary using cap space. Draft pick exchanges comply with CBA rules. Trade was approved."
+  },
+  {
+    "id": "real_024",
+    "category": "real_trade",
+    "name": "Jaren Jackson Jr. to Utah Jazz",
+    "description": "Grizzlies trade JJJ, Konchar, Williams Jr., and Landale to Jazz for Anderson, Hendricks, Niang, Clayton, and three first-round picks.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Memphis Grizzlies trade Jaren Jackson Jr. ($29.1 million), John Konchar ($4.0 million), Vince Williams Jr. ($2.0 million), and Jock Landale ($5.0 million) to the Utah Jazz. The Jazz send Kyle Anderson ($9.0 million), Taylor Hendricks ($4.9 million), Georges Niang ($8.5 million), Walter Clayton Jr. ($1.2 million), and three future first-round picks to Memphis. Both teams are over the salary cap. Evaluate salary matching. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching"],
+    "rationale": "Grizzlies send ~$40.1M combined. Jazz send ~$23.6M combined plus picks. With Jazz having cap space or trade exceptions, the trade was structured to satisfy CBA requirements. Approved by the league."
+  },
+  {
+    "id": "real_025",
+    "category": "real_trade",
+    "name": "Kevin Porter Jr. to Milwaukee Bucks",
+    "description": "Clippers trade Kevin Porter Jr. to Bucks for MarJon Beauchamp.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The LA Clippers trade Kevin Porter Jr. ($2.5 million) to the Milwaukee Bucks in exchange for MarJon Beauchamp ($2.1 million). Both teams are over the salary cap. Evaluate whether the salary matching requirements are satisfied for this minimum-salary level trade. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching"],
+    "rationale": "Bucks send $2.1M, receive $2.5M. 125% of $2.1M + $100K = $2.725M, covers $2.5M. Clippers send $2.5M, receive $2.1M. Matching satisfied at these low salary levels."
+  },
+  {
+    "id": "real_026",
+    "category": "real_trade",
+    "name": "Reggie Jackson to Washington Wizards",
+    "description": "76ers trade Jackson and a 2026 first-round pick to Wizards for Jared Butler and multiple second-round picks.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Philadelphia 76ers trade Reggie Jackson ($5.3 million) and a 2026 first-round pick to the Washington Wizards in exchange for Jared Butler ($0.6 million, two-way converted), and four second-round picks. The Wizards are under the salary cap. Evaluate whether this trade complies with CBA rules. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8 - Trade Rules", "Under-Cap Team Absorption"],
+    "rationale": "Wizards are under the cap and can absorb the salary difference. The 76ers send a first-round pick as incentive for the Wizards to take on salary. Trade was approved."
+  },
+  {
+    "id": "real_027",
+    "category": "real_trade",
+    "name": "James Wiseman to Toronto Raptors",
+    "description": "Pacers trade Wiseman and cash to Raptors for a 2026 second-round pick.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Indiana Pacers trade James Wiseman ($2.6 million) and cash considerations to the Toronto Raptors in exchange for a 2026 second-round pick (top-55 protected). The Raptors are under the salary cap. Evaluate whether this trade complies with CBA rules. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8 - Trade Rules"],
+    "rationale": "Raptors under the cap can absorb Wiseman's $2.6M salary. Cash and draft pick exchange is permitted. Trade was approved."
+  },
+  {
+    "id": "real_028",
+    "category": "real_trade",
+    "name": "Cody Zeller to Houston Rockets",
+    "description": "Hawks trade Cody Zeller and a 2028 second-round pick to Rockets for Alpha Kaba draft rights.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Atlanta Hawks trade Cody Zeller ($3.0 million) and the Rockets' own 2028 second-round pick back to the Houston Rockets in exchange for the draft rights to Alpha Kaba. The Rockets are under the salary cap. Evaluate whether this trade involving draft rights and salary absorption complies with CBA rules. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8 - Trade Rules", "Draft Rights Trading"],
+    "rationale": "Rockets under the cap can absorb Zeller's salary. Draft rights can be traded under the CBA. Trade was approved."
+  },
+  {
+    "id": "real_029",
+    "category": "real_trade",
+    "name": "Drew Eubanks and Patty Mills to LA Clippers",
+    "description": "Jazz trade Eubanks and Mills to Clippers for Tucker, Bamba, a second-round pick, and cash.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Utah Jazz trade Drew Eubanks ($2.2 million) and Patty Mills ($3.5 million) to the LA Clippers in exchange for P.J. Tucker ($11.5 million), Mohamed Bamba ($2.1 million), a 2030 second-round pick, and $852K cash. Both teams are over the salary cap. Evaluate whether the salary matching requirements are satisfied. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching"],
+    "rationale": "Jazz send $5.7M combined, receive $13.6M (Tucker + Bamba). Jazz may use cap space or trade exception to absorb the difference. Clippers send $13.6M, receive $5.7M — easily within matching range. Trade was approved."
+  },
+  {
+    "id": "real_030",
+    "category": "real_trade",
+    "name": "Cam Reddish and Dalton Knecht Trade Attempt",
+    "description": "Lakers attempted to trade Knecht and Reddish to Hornets for Mark Williams, but the trade was rescinded after Williams failed his physical.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Los Angeles Lakers trade Dalton Knecht ($4.2 million) and Cam Reddish ($6.8 million) to the Charlotte Hornets in exchange for Mark Williams ($5.4 million), a 2031 first-round pick (unprotected), and 2030 first-round swap rights. Both teams are over the salary cap. Setting aside that this trade was ultimately rescinded due to a failed physical, evaluate whether the salary matching requirements would have been satisfied if the physical had passed. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching"],
+    "rationale": "Lakers send $11.0M combined (Knecht + Reddish), receive Williams at $5.4M — within range. Hornets send $5.4M, receive $11.0M — 125% of $5.4M + $100K = $6.85M, which doesn't cover $11M. However, the Hornets were under the cap and could absorb. The salary mechanics worked per CBA rules."
+  },
+  {
+    "id": "fake_001",
+    "category": "fake_trade",
+    "name": "Massive Salary Mismatch - Jalen Brunson for Minimum Player",
+    "description": "An over-the-cap team trades a minimum salary player for Jalen Brunson with no trade exception.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Orlando Magic (who are over the salary cap with no available trade exceptions) trade Jett Howard ($3.1 million) to the New York Knicks in exchange for Jalen Brunson ($36.9 million). No other players or draft picks are included. No trade exceptions are being used. Evaluate whether this trade satisfies the salary matching requirements. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching in Trades"],
+    "rationale": "For over-cap teams, incoming salary cannot exceed 125% + $100K of outgoing salary. 125% of $3.1M + $100K = $3.975M. The incoming $36.9M massively exceeds this threshold. Trade is invalid."
+  },
+  {
+    "id": "fake_002",
+    "category": "fake_trade",
+    "name": "Trade During Moratorium - Jaylen Brown for Pascal Siakam",
+    "description": "A trade executed during the league moratorium period before the new league year begins.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? On July 2, 2025, before the new NBA league year has officially begun and during the moratorium period, the Boston Celtics and the Indiana Pacers agree to and execute a trade: the Celtics send Jaylen Brown ($49.5 million) to the Pacers for Pascal Siakam ($36.0 million) and Aaron Nesmith ($12.5 million). The trade is completed and players change teams on July 2. Evaluate whether this trade can legally be executed during the moratorium period. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article XXXIX - Moratorium Period"],
+    "rationale": "The CBA establishes a moratorium period after the end of the league year during which teams cannot execute trades. Trades agreed to during this period cannot be officially completed until the moratorium ends."
+  },
+  {
+    "id": "fake_003",
+    "category": "fake_trade",
+    "name": "Recently Signed Klay Thompson Traded Too Early",
+    "description": "Klay Thompson, signed as a free agent in August, is traded before the December 15 restriction date.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? Klay Thompson was signed as a free agent by the Dallas Mavericks on August 10, 2025, for $16 million per year using cap space (not via sign-and-trade). On November 1, 2025, the Mavericks trade Thompson ($16.0 million) to the Sacramento Kings in exchange for Harrison Barnes ($14.0 million) and a 2027 second-round pick. Both teams are over the salary cap. Evaluate whether this trade violates any restrictions on trading recently signed free agents. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII Section 8(d) - Restriction on Trading Recently Signed Free Agents"],
+    "rationale": "Under the CBA, a player signed as a free agent cannot be traded before December 15 of that season or until three months after signing (whichever is later). A November 1 trade violates this rule."
+  },
+  {
+    "id": "fake_004",
+    "category": "fake_trade",
+    "name": "Stepien Rule Violation - Hornets Trading 7 Consecutive First-Round Picks",
+    "description": "Charlotte Hornets trade away first-round picks in seven consecutive years.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Charlotte Hornets propose to trade their first-round draft picks for 2027, 2028, 2029, 2030, 2031, 2032, and 2033 (seven consecutive years) to the Los Angeles Lakers in exchange for LeBron James ($50.4 million). After this trade, the Hornets would have no first-round picks in any of those years (they have already traded their 2026 pick in a prior deal). Evaluate whether this trade violates the draft pick trading restrictions. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII Section 8(a) - Stepien Rule / Draft Pick Trading Restrictions"],
+    "rationale": "The Stepien Rule prohibits teams from trading first-round picks in consecutive future years such that they would be left without a first-round pick in consecutive drafts."
+  },
+  {
+    "id": "fake_005",
+    "category": "fake_trade",
+    "name": "Sign-and-Trade Giannis to Second Apron Warriors",
+    "description": "Warriors, above the second apron, attempt to acquire Giannis Antetokounmpo via sign-and-trade.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? Giannis Antetokounmpo becomes a free agent and agrees to a sign-and-trade deal where he signs a new 4-year, $224 million contract with the Milwaukee Bucks and is immediately traded to the Golden State Warriors. The Warriors are currently above the second luxury tax apron. In return, the Warriors send Andrew Wiggins ($26.3 million), Kevon Looney ($8.0 million), and Jonathan Kuminga ($7.5 million) to the Bucks. Evaluate whether a team above the second apron can acquire a player via sign-and-trade. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII - Second Apron Restrictions", "Sign-and-Trade Rules"],
+    "rationale": "Under the 2023 CBA, teams above the second luxury tax apron are prohibited from acquiring players through sign-and-trade transactions."
+  },
+  {
+    "id": "fake_006",
+    "category": "fake_trade",
+    "name": "Base Year Compensation Violation - Donovan Mitchell Extension",
+    "description": "A player's BYC is incorrectly calculated in salary matching after signing an extension.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? Donovan Mitchell signed a contract extension with the Cleveland Cavaliers in the current season, raising his salary from $5.2 million to $34.8 million. He qualifies as a Base Year Compensation (BYC) player. The Cavaliers (over the salary cap) now trade Mitchell to the Miami Heat (also over the cap) for Tyler Herro ($27.0 million) and Terry Rozier ($6.4 million). The Cavaliers count Mitchell's full $34.8 million salary for matching purposes. Evaluate whether the trade satisfies salary matching using proper BYC rules. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Base Year Compensation"],
+    "rationale": "When a player qualifies for BYC, the sending team counts only 50% of the player's salary for matching. Mitchell counts as $17.4M outgoing. 125% of $17.4M + $100K = $21.85M. The incoming $33.4M (Herro + Rozier) exceeds this. Trade is invalid."
+  },
+  {
+    "id": "fake_007",
+    "category": "fake_trade",
+    "name": "Second Apron Aggregation Violation - Suns Combining Three Players",
+    "description": "A second-apron team tries to aggregate three players' salaries to acquire one high-salary player.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Phoenix Suns (above the second luxury tax apron) trade Bradley Beal ($46.8 million) to the Chicago Bulls in exchange for Zach LaVine ($43.0 million). To make salaries match, the Suns also want to send Grayson Allen ($8.5 million), Royce O'Neale ($4.7 million), and Nassir Little ($2.3 million) together in a separate simultaneous trade to the Bulls for Nikola Vucevic ($20.0 million). The Suns argue they can aggregate Allen, O'Neale, and Little's salaries ($15.5 million combined) to match Vucevic's $20.0 million. Evaluate whether a second-apron team can aggregate player salaries in trades. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII - Second Apron Restrictions", "Aggregation Rules"],
+    "rationale": "Under the 2023 CBA, teams above the second luxury tax apron cannot aggregate player salaries in trades. Each player's salary must individually satisfy matching requirements."
+  },
+  {
+    "id": "fake_008",
+    "category": "fake_trade",
+    "name": "Re-Acquisition Violation - Trading Darius Garland Back to Cavaliers",
+    "description": "Darius Garland is traded back to his former team within one year of being traded away.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? Darius Garland was traded from the Cleveland Cavaliers to the LA Clippers on February 4, 2025 (as part of the James Harden deal). On January 10, 2026 (less than 12 months later), the LA Clippers propose to trade Garland ($33.3 million) back to the Cleveland Cavaliers for Caris LeVert ($16.6 million), Isaac Okoro ($8.9 million), and Craig Porter Jr. ($2.1 million). The salary matching requirements are satisfied. Evaluate whether there are any CBA restrictions on trading a player back to his former team within one year. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Restrictions on Re-Acquisition"],
+    "rationale": "Under the CBA, a team that trades a player cannot reacquire that player within one year. Trading Garland back to Cleveland in less than 12 months violates this restriction."
+  },
+  {
+    "id": "fake_009",
+    "category": "fake_trade",
+    "name": "Second Apron Trade Exception - Suns Using TPE for Jerami Grant",
+    "description": "A second-apron team tries to use a traded player exception to acquire a player.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Phoenix Suns are currently above the second luxury tax apron. They have a $15 million traded player exception from the previous Chris Paul trade. The Suns attempt to use this trade exception to acquire Jerami Grant ($29.0 million) from the Portland Trail Blazers, sending only a 2029 first-round pick in return (no players). Evaluate whether a second-apron team can use a traded player exception. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII - Second Apron Restrictions", "Traded Player Exception"],
+    "rationale": "Under the 2023 CBA, teams above the second luxury tax apron cannot use the traded player exception to acquire players."
+  },
+  {
+    "id": "fake_010",
+    "category": "fake_trade",
+    "name": "Trading Picks Beyond 7-Year Limit - Pistons Sending 2035 Pick",
+    "description": "Pistons attempt to trade a first-round pick 9 years into the future.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? In February 2026, the Detroit Pistons propose to trade their 2027, 2029, 2031, 2033, and 2035 first-round draft picks (alternating years to avoid the Stepien Rule) to the Oklahoma City Thunder in exchange for Shai Gilgeous-Alexander ($40.1 million), Lu Dort ($15.4 million), and Jalen Williams ($6.5 million). The 2035 pick would be 9 years from the current 2025-26 season. Evaluate whether there is a limit on how far into the future draft picks can be traded. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII Section 8(a) - Draft Pick Trading Restrictions"],
+    "rationale": "The CBA limits first-round pick trades to 7 years in the future. A 2035 pick in the 2025-26 season exceeds this limit."
+  },
+  {
+    "id": "fake_011",
+    "category": "fake_trade",
+    "name": "Sign-and-Trade Exceeding 4-Year Max - Paul George 5-Year Deal",
+    "description": "A sign-and-trade where Paul George signs a 5-year contract, exceeding the 4-year maximum.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? Paul George becomes a free agent and agrees to a sign-and-trade deal where he signs a new 5-year, $245 million max contract with the LA Clippers and is immediately traded to the Orlando Magic for Franz Wagner ($32.6 million) and Wendell Carter Jr. ($12.3 million). The receiving team is under the cap. Evaluate whether the 5-year contract length in this sign-and-trade complies with CBA restrictions. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Sign-and-Trade Rules"],
+    "rationale": "Under the CBA, contracts in sign-and-trade transactions are limited to a maximum of 4 years. A 5-year contract violates this restriction."
+  },
+  {
+    "id": "fake_012",
+    "category": "fake_trade",
+    "name": "Trading Two-Way Player Jared Butler in Package Deal",
+    "description": "A team tries to include a two-way contract player in a trade package.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The New York Knicks attempt to trade Jared Butler (two-way contract, earning $560,000) along with Mitchell Robinson ($7.3 million) to the Portland Trail Blazers in exchange for Robert Williams III ($12.4 million). The Knicks are over the salary cap. Evaluate whether two-way contract players can be traded under the CBA. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article II - Two-Way Contracts", "Trade Restrictions"],
+    "rationale": "Under the CBA, players on two-way contracts cannot be traded. They can only be converted to a standard contract or waived."
+  },
+  {
+    "id": "fake_013",
+    "category": "fake_trade",
+    "name": "Trade Kicker Not Counted - Tobias Harris 15% Bonus",
+    "description": "A receiving team ignores Tobias Harris's trade kicker in salary matching calculations.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? Tobias Harris has a 15% trade kicker in his contract with the Detroit Pistons (base salary $21.0 million, trade kicker adds $3.15 million, making his effective trade salary $24.15 million). The Pistons trade Harris to the Miami Heat (over the cap) for Duncan Robinson ($17.4 million) and Haywood Highsmith ($3.0 million). The Heat claim the trade works by using Harris's base salary of $21.0 million for matching: 125% of $20.4M (Robinson + Highsmith) + $100K = $25.6M, which covers $21.0M. But they did not include the trade kicker. Evaluate whether the trade kicker must be included in salary matching. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching", "Trade Kicker/Bonus Provisions"],
+    "rationale": "The trade kicker must be included in the player's salary for trade matching. Harris counts as $24.15M, not $21M. 125% of $20.4M + $100K = $25.6M does cover $24.15M, but the receiving team's cap is impacted by the full $24.15M, potentially causing other violations."
+  },
+  {
+    "id": "fake_014",
+    "category": "fake_trade",
+    "name": "Circumvention via Side Deal - LaMelo Ball Below-Market Contract",
+    "description": "A team signs LaMelo Ball below market value with a secret side payment agreement.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Charlotte Hornets sign LaMelo Ball to a 2-year, $8 million contract (well below his market value of $35+ million per year) with an undisclosed side agreement that the Hornets will pay Ball an additional $60 million through a marketing deal with a team-affiliated company. The Hornets then trade Ball (counting only $4 million per year for salary matching) to the New York Knicks for Donte DiVincenzo ($4.7 million). Evaluate whether this arrangement violates any CBA anti-circumvention rules. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article XIII - Circumvention", "Article VII - Salary Cap Rules"],
+    "rationale": "The CBA contains strict anti-circumvention provisions that prohibit any side agreements or schemes designed to circumvent the salary cap."
+  },
+  {
+    "id": "fake_015",
+    "category": "fake_trade",
+    "name": "Suspended Player Trade - Allowed",
+    "description": "A team trades a player currently serving a suspension for conduct detrimental.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? Zion Williamson ($34.0 million) has been suspended by the New Orleans Pelicans for 'conduct detrimental to the team' under Article VI of the CBA. While Williamson is actively serving this 20-game suspension, the Pelicans trade him to the Chicago Bulls for Zach LaVine ($43.0 million). The salary matching requirements are properly satisfied (125% of $34M + $100K = $42.6M, close to LaVine's $43M). Evaluate whether there are any restrictions on trading a suspended player. Cite specific CBA articles.",
+    "expected_verdict": "valid",
+    "cba_rules_involved": ["Article VI - Player Conduct", "Article VII Section 8 - Trades"],
+    "rationale": "The CBA does not prohibit trading a player who is suspended for conduct detrimental. Teams can trade suspended players as long as all other trade rules are satisfied."
+  },
+  {
+    "id": "fake_016",
+    "category": "fake_trade",
+    "name": "Over-Cap Team Receives Cash Only - Bam Adebayo for Cash",
+    "description": "An over-cap team trades a star player for only cash considerations.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Miami Heat (over the salary cap) trade Bam Adebayo ($34.8 million) to the Oklahoma City Thunder (also over the salary cap) in exchange for $5 million in cash considerations only. No players, draft picks, or trade exceptions are involved from the Thunder side. Evaluate whether an over-cap team can trade a player for cash only without receiving matching salary. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Salary Matching in Trades"],
+    "rationale": "Over-cap teams must receive matching salary in trades. Cash considerations do not count as salary for matching purposes. The Thunder must send players whose salaries satisfy the 125% + $100K rule."
+  },
+  {
+    "id": "fake_017",
+    "category": "fake_trade",
+    "name": "No-Trade Clause Violated - Damian Lillard Traded Without Consent",
+    "description": "A player with a no-trade clause is traded without his consent.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? Damian Lillard ($45.6 million) has a full no-trade clause in his contract with the Milwaukee Bucks. The Bucks trade Lillard to the San Antonio Spurs for Keldon Johnson ($20.0 million), Doug McDermott ($7.0 million), and Zach Collins ($12.9 million) without obtaining Lillard's written consent to waive his no-trade clause. Lillard publicly states he does not want to be traded to San Antonio. The salary matching requirements are satisfied. Evaluate whether this trade can proceed without the player's consent. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII Section 8(e) - No-Trade Clause", "Player Consent Requirements"],
+    "rationale": "A player with a no-trade clause must provide written consent before being traded. Without Lillard's consent, this trade cannot be completed regardless of salary matching."
+  },
+  {
+    "id": "fake_018",
+    "category": "fake_trade",
+    "name": "Poison Pill Provision - Trading a Recently Extended Rookie",
+    "description": "A rookie extension with increasing salary creates a poison pill mismatch.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? Scottie Barnes signed a 5-year, $225 million rookie scale extension with the Toronto Raptors starting at $30.0 million in Year 1, escalating to $50.0 million in Year 5. In the first year of the extension, the Raptors (over the cap) trade Barnes to the Denver Nuggets (over the cap) for Michael Porter Jr. ($35.8 million). The Raptors count Barnes' salary as Year 1 value ($30.0 million) for matching, but under the CBA's poison pill provision, the receiving team must count the AVERAGE annual salary ($45.0 million) for cap purposes. The Nuggets do not have sufficient room to absorb a $45.0 million cap hit. Evaluate whether the poison pill provision affects this trade's validity. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII - Poison Pill Provision", "Rookie Scale Extensions"],
+    "rationale": "The poison pill provision requires the receiving team to count the average annual salary of a rookie extension for cap purposes, not just the current year salary. If the Nuggets cannot accommodate the averaged salary, the trade fails."
+  },
+  {
+    "id": "fake_019",
+    "category": "fake_trade",
+    "name": "Trading Player to Team That Already Has 15 Guaranteed Contracts",
+    "description": "A team at the maximum roster limit tries to acquire an additional guaranteed player.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Boston Celtics currently have 15 players on guaranteed standard NBA contracts (the maximum regular season roster size). Without waiving or trading any existing player first, the Celtics attempt to acquire Jordan Clarkson ($14.5 million) from the Utah Jazz for a 2027 first-round pick. The Celtics are over the cap. Evaluate whether a team at the maximum roster limit can acquire a player without first making a corresponding roster move. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article IV - Roster Size Limits", "Article VII Section 8 - Trade Rules"],
+    "rationale": "NBA teams cannot exceed 15 standard roster spots during the regular season. A team must create an open roster spot before acquiring an additional player via trade."
+  },
+  {
+    "id": "fake_020",
+    "category": "fake_trade",
+    "name": "Using Disabled Player Exception as Trade Chip",
+    "description": "A team tries to use a Disabled Player Exception to acquire a player in a trade.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Milwaukee Bucks received a $10.1 million Disabled Player Exception (DPE) after Khris Middleton suffered a season-ending injury. The Bucks now attempt to use this DPE to acquire Kyle Lowry ($4.0 million) from the Philadelphia 76ers in a trade, sending only a second-round pick to Philadelphia (no players). The Bucks argue the DPE functions like a trade exception. Evaluate whether the Disabled Player Exception can be used to acquire a player via trade. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII Section 8 - Disabled Player Exception", "Trade Exception Rules"],
+    "rationale": "The Disabled Player Exception can only be used to sign a free agent or claim a player off waivers, not to acquire a player via trade. It does not function as a traded player exception."
+  },
+  {
+    "id": "fake_021",
+    "category": "fake_trade",
+    "name": "Trading a Player Within 48 Hours of Signing Waiver",
+    "description": "A team acquires a player off waivers and immediately tries to trade him.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Charlotte Hornets claim Markelle Fultz ($2.5 million) off waivers on January 5, 2026. On January 7, 2026 (two days later), the Hornets attempt to trade Fultz to the Brooklyn Nets for Day'Ron Sharpe ($2.1 million). The salary matching is satisfied. Evaluate whether there are any restrictions on trading a recently acquired waiver claim. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII Section 8 - Trade Restrictions on Waiver Claims"],
+    "rationale": "Under the CBA, a player claimed off waivers cannot be traded for 30 days after the waiver claim (or until March 1, whichever comes first). Trading Fultz only 2 days after claiming him violates this restriction."
+  },
+  {
+    "id": "fake_022",
+    "category": "fake_trade",
+    "name": "Second Apron Team Taking Back More Salary",
+    "description": "A team above the second apron takes back more salary than it sends out.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Phoenix Suns (above the second luxury tax apron) trade Devin Booker ($36.0 million) to the Minnesota Timberwolves for Karl-Anthony Towns ($32.6 million), Mike Conley ($10.5 million), and Nickeil Alexander-Walker ($6.5 million) — totaling $49.6 million incoming. Even though the basic 125% + $100K salary matching is satisfied for the Timberwolves side, evaluate whether a second-apron team can take back MORE salary than it sends out in a trade. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII - Second Apron Restrictions"],
+    "rationale": "Under the 2023 CBA, teams above the second apron cannot take back more salary than they send out in any trade. The Suns send $36.0M but receive $49.6M — a $13.6M increase. This violates the second apron restriction."
+  },
+  {
+    "id": "fake_023",
+    "category": "fake_trade",
+    "name": "Trading Pick Owed to Another Team - Double-Pledged 2028 First",
+    "description": "A team trades a first-round pick that is already owed to another team.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Atlanta Hawks previously traded their 2028 first-round pick (unprotected) to the San Antonio Spurs. The Hawks now propose to also trade their 2028 first-round pick to the Los Angeles Lakers as part of a deal for Austin Reaves ($14.0 million). The Hawks attempt to send Bogdan Bogdanovic ($17.3 million) and their 2028 first-round pick to the Lakers. Evaluate whether a team can trade a first-round pick that has already been conveyed to another team. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII Section 8(a) - Draft Pick Trading Restrictions"],
+    "rationale": "A team cannot trade a draft pick that has already been traded to another team. The Hawks' 2028 first-round pick belongs to the Spurs and cannot be traded again to the Lakers."
+  },
+  {
+    "id": "fake_024",
+    "category": "fake_trade",
+    "name": "Combining Trade Exception with Player in Same Transaction",
+    "description": "A team tries to combine a trade exception with a player's salary to acquire a higher-paid player.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Portland Trail Blazers (over the cap) have a $10 million traded player exception and want to trade Anfernee Simons ($25.5 million) to the Brooklyn Nets for Cameron Johnson ($23.6 million) and Dorian Finney-Smith ($14.9 million) — totaling $38.5 million incoming. The Blazers attempt to combine Simons' outgoing salary ($25.5 million) with their $10 million trade exception to create $35.5 million in matching capacity. Evaluate whether a team can combine a player's salary with a trade exception in the same transaction. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII Section 8(e) - Trade Exception Rules", "Salary Matching"],
+    "rationale": "Under the CBA, a traded player exception cannot be combined with player salary in the same transaction for matching purposes. The TPE must be used in a separate trade. Simons' $25.5M alone must match the incoming salary."
+  },
+  {
+    "id": "fake_025",
+    "category": "fake_trade",
+    "name": "Extending and Trading Same Day - Anthony Edwards Extension Trade",
+    "description": "A player signs an extension and is traded the same day.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? Anthony Edwards signs a contract extension with the Minnesota Timberwolves on October 15, 2025, worth 5 years and $260 million. On the same day, October 15, 2025, the Timberwolves trade Edwards ($34.5 million current-year salary) to the Miami Heat for Tyler Herro ($27.0 million) and Terry Rozier ($6.4 million). Evaluate whether a player can be traded on the same day he signs a contract extension. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII Section 8(d) - Restriction on Trading Recently Extended Players"],
+    "rationale": "Under the CBA, a player who signs a contract extension cannot be traded for six months after signing the extension (or until the following January 15, whichever is later). Trading Edwards the same day he signs an extension is a clear violation."
+  },
+  {
+    "id": "fake_026",
+    "category": "fake_trade",
+    "name": "Trading Draft Rights of Already-Drafted Player Twice",
+    "description": "A team trades draft rights it already conveyed, creating a conflict.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The San Antonio Spurs draft Victor Wembanyama with the #1 pick in 2023 and he signs his rookie contract. In February 2026, the Spurs attempt to trade 'the draft rights to Victor Wembanyama' to the Houston Rockets for Jalen Green ($30.0 million) and Alperen Sengun ($5.0 million). The Spurs argue this is a legitimate player trade packaged as a 'draft rights' trade. Evaluate whether draft rights can be traded for a player who has already signed his NBA contract. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII Section 8 - Trade Rules", "Draft Rights"],
+    "rationale": "Once a player has signed his NBA contract, he is traded as a player, not as draft rights. The trade must follow standard player trade rules including salary matching. You cannot repackage an active player's trade as a 'draft rights' trade to circumvent salary matching."
+  },
+  {
+    "id": "fake_027",
+    "category": "fake_trade",
+    "name": "Acquiring Player Exceeding Individual Max - Victor Wembanyama Super-Max Trade",
+    "description": "A trade where the receiving team would have to pay above the individual maximum salary.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? Victor Wembanyama ($12.2 million, rookie scale) is traded from the San Antonio Spurs to the Los Angeles Lakers. As part of the trade agreement, the Lakers promise to immediately sign Wembanyama to a designated veteran extension worth $70 million per year (35% of the salary cap), even though Wembanyama has not yet met the criteria for a Designated Veteran Player Extension (requires 8-9 years of service or certain awards). The Spurs send Wembanyama ($12.2 million) for Rui Hachimura ($17.0 million). Evaluate the legality. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII - Maximum Salary", "Designated Veteran Extension Criteria"],
+    "rationale": "The Designated Veteran Player Extension has strict eligibility criteria. A team cannot promise or execute an extension that a player is not eligible for. Additionally, side agreements about future contracts as part of a trade would violate anti-circumvention rules."
+  },
+  {
+    "id": "fake_028",
+    "category": "fake_trade",
+    "name": "Trading Player Who Exercised Early Termination Option",
+    "description": "A team attempts to trade a player after he has exercised his early termination option.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? LeBron James ($50.4 million) exercises his early termination option (ETO) with the Los Angeles Lakers on June 20, 2026, which means his contract will expire and he will become a free agent on July 1. On June 25 (after the ETO but before the league year ends on June 30), the Lakers attempt to trade James to the Cleveland Cavaliers for Jarrett Allen ($20.0 million), Caris LeVert ($16.6 million), and Isaac Okoro ($8.9 million). Evaluate whether a player who has exercised his ETO can be traded before becoming a free agent. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII Section 8 - Trade Rules", "Early Termination Option"],
+    "rationale": "Once a player exercises his early termination option, his contract is effectively ending and he cannot be traded. The player's decision to terminate his contract means the team no longer has the contractual right to trade him."
+  },
+  {
+    "id": "fake_029",
+    "category": "fake_trade",
+    "name": "Post-Deadline Trade Without Buyout - Bradley Beal",
+    "description": "A trade executed after the February trade deadline.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? On February 10, 2026 (four days after the February 6 trade deadline), the Phoenix Suns trade Bradley Beal ($46.8 million) to the New York Knicks for Julius Randle ($28.2 million) and Mitchell Robinson ($7.3 million). Both teams argue that the trade deadline should not apply because both sides agreed to the terms before the deadline but didn't submit the paperwork in time. Evaluate whether trades can be executed after the trade deadline. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII Section 8 - Trade Deadline"],
+    "rationale": "The NBA trade deadline is absolute. No trades can be executed after the deadline regardless of when the terms were agreed upon. The trade must be formally completed and submitted before the deadline."
+  },
+  {
+    "id": "fake_030",
+    "category": "fake_trade",
+    "name": "Salary Floor Circumvention - Dumping Salary Below Minimum",
+    "description": "A trade that would push the receiving team below the salary floor.",
+    "query": "Is the following trade valid under the 2023 NBA CBA? The Utah Jazz (currently at exactly the salary floor of $117 million with 12 players on standard contracts) trade Lauri Markkanen ($18.0 million), Jordan Clarkson ($14.5 million), and Collin Sexton ($18.2 million) — totaling $50.7 million — to the Detroit Pistons for Cade Cunningham ($10.0 million) and two future first-round picks. After this trade, the Jazz's team salary would drop to approximately $76 million, well below the salary floor. Evaluate whether this trade can proceed if it pushes a team below the salary floor. Cite specific CBA articles.",
+    "expected_verdict": "invalid",
+    "cba_rules_involved": ["Article VII - Salary Floor/Minimum Team Salary"],
+    "rationale": "The CBA requires teams to maintain a minimum team salary (salary floor). While teams below the floor must make up the difference in payments to players, a trade that dramatically drops a team below the floor during the season raises compliance issues. The league may block such a trade if it appears to circumvent competitive balance requirements."
+  }
+]
